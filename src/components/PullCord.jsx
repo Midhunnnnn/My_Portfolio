@@ -82,10 +82,10 @@ export default function PullCord({ mode, onToggleMode, isHidden = false }) {
       cv.height = H * dpr;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       const vw = window.innerWidth;
-      let offset = 2.4 * rem;
+      let offset = vw < 640 ? 1.15 * rem : 2.4 * rem;
       const ck = document.querySelector('.hdr .clock');
-      if (ck) {
-        offset = vw >= 1200 ? Math.max(1.2 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem) : 2.4 * rem;
+      if (ck && vw >= 1200) {
+        offset = Math.max(1.2 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem);
       }
       const newAx = W - offset;
       const total = L + HIDDEN;

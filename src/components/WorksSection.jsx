@@ -11,7 +11,7 @@ import gsap from 'gsap';
 import { PORTFOLIO } from '../data/portfolioData';
 
 const WorksSection = forwardRef(function WorksSection({ onSelectDoor, onTransitionChange }, ref) {
-  const [activeDoorIndex, setActiveDoorIndex] = useState(-1);
+  const [activeDoorIndex, setActiveDoorIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(-1);
   const [enteringIndex, setEnteringIndex] = useState(-1);
   const [pressedIndex, setPressedIndex] = useState(-1);
@@ -116,6 +116,54 @@ const WorksSection = forwardRef(function WorksSection({ onSelectDoor, onTransiti
     const targetIdx = hoveredIndex >= 0 ? hoveredIndex : activeDoorIndex;
     positionDinfo(targetIdx);
   }, [hoveredIndex, activeDoorIndex, positionDinfo]);
+
+  // Mobile sticky horizontal door carousel driven by vertical scroll
+  useEffect(() => {
+    const syncMobileCarousel = () => {
+      const secEl = secRef.current;
+      const rowEl = rowRef.current;
+      if (!secEl || !rowEl) return;
+
+      if (window.innerWidth >= 640) {
+        rowEl.style.transform = '';
+        return;
+      }
+      if (enteringRef.current) return;
+
+      const secRect = secEl.getBoundingClientRect();
+      const maxScroll = Math.max(1, secEl.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -secRect.top / maxScroll));
+      const u0 = unitRefs.current[0];
+      const u1 = unitRefs.current[1];
+      if (u0 && u1) {
+        const step = u1.offsetLeft - u0.offsetLeft;
+        rowEl.style.transform = `translate3d(${-(progress * (doors.length - 1) * step)}px, 0, 0)`;
+      }
+      const nextIdx = Math.min(doors.length - 1, Math.max(0, Math.round(progress * (doors.length - 1))));
+      setActiveDoorIndex(nextIdx);
+    };
+
+    window.addEventListener('scroll', syncMobileCarousel, { passive: true });
+    window.addEventListener('resize', syncMobileCarousel, { passive: true });
+    syncMobileCarousel();
+    return () => {
+      window.removeEventListener('scroll', syncMobileCarousel);
+      window.removeEventListener('resize', syncMobileCarousel);
+    };
+  }, [doors.length]);
+
+  const scrollToMobileDoor = (idx) => {
+    const secEl = secRef.current;
+    if (!secEl) return;
+    if (window.innerWidth >= 640) {
+      handleDoorClick(idx);
+      return;
+    }
+    const maxScroll = Math.max(1, secEl.offsetHeight - window.innerHeight);
+    const secTopDoc = secEl.getBoundingClientRect().top + window.scrollY;
+    const targetY = secTopDoc + (idx / Math.max(1, doors.length - 1)) * maxScroll;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -566,9 +614,9 @@ const WorksSection = forwardRef(function WorksSection({ onSelectDoor, onTransiti
             {doors.map((_, i) => (
               <i
                 key={i}
-                className={i === (hoveredIndex >= 0 ? hoveredIndex : 0) ? 'on' : ''}
+                className={i === (hoveredIndex >= 0 ? hoveredIndex : activeDoorIndex) ? 'on' : ''}
                 style={{ cursor: 'pointer' }}
-                onClick={() => handleDoorClick(i)}
+                onClick={() => scrollToMobileDoor(i)}
               />
             ))}
           </p>

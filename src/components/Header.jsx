@@ -58,7 +58,7 @@ export default function Header({ onOpenMenu, onOpenContact, onSelectDoor, onGoTo
   }, []);
 
   return (
-    <header className={`hdr rv ${scrolled ? 'is-scrolled' : ''} ${isHidden ? 'away' : ''}`}>
+    <header className={`hdr rv ${scrolled ? 'stuck is-scrolled' : ''} ${isHidden ? 'away' : ''}`}>
       <div className="shell hdr__in">
         <nav aria-label="Primary">
           <ul className="nav">

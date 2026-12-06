@@ -115,8 +115,8 @@ body.ready .line>span{transform:none;opacity:1}
 
 /* ---------- header ---------- */
 .hdr{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .35s ease,box-shadow .35s ease,opacity .35s ease,translate .45s var(--e-soft);--from:translateY(-14px);--d:150ms;--ease:var(--e-spring)}
-.hdr.stuck{background:var(--background);box-shadow:0 1px 0 rgba(var(--fg-rgb),.08)}
-.hdr.stuck .hdr__in{padding-block:.85rem}
+.hdr.stuck,.hdr.is-scrolled{background:color-mix(in srgb,var(--background) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(var(--fg-rgb),.08)}
+.hdr.stuck .hdr__in,.hdr.is-scrolled .hdr__in{padding-block:.85rem}
 .hdr.away{opacity:0;translate:0 -100%;pointer-events:none}
 .hdr__in{transition:padding .35s ease;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem}
 @media (min-width:640px){.hdr__in{padding-block:1.5rem}}
@@ -144,12 +144,13 @@ body.ready .line>span{transform:none;opacity:1}
 .clock__time{min-width:4rem;font-weight:500;color:var(--foreground)}
 .clock__sep{color:rgba(var(--fg-rgb),.3)}
 .clock__date{font-weight:500}
-.menu-btn{transition:background .25s}
-.menu-btn:hover{background:var(--chip-bg-h)}
-.menu-btn>span{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;font-size:.875rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
-.menu-btn svg{font-size:1rem}
-.menu-btn .word{display:none}
-@media (min-width:640px){.menu-btn .word{display:inline}}
+.menu-btn{border-radius:9999px;border:1px solid rgba(var(--fg-rgb),.18);background:var(--chip-bg-h);box-shadow:0 4px 16px -6px rgba(0,0,0,.22);transition:background .25s ease,border-color .25s ease,transform .25s var(--e-spring)}
+.menu-btn:hover{background:var(--surface-2);border-color:rgba(var(--fg-rgb),.34);transform:translateY(-1px)}
+.menu-btn:active{transform:scale(.96)}
+.menu-btn>span{display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem;font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.menu-btn svg{font-size:1rem;transition:transform .25s ease}
+.menu-btn:hover svg{transform:scale(1.08)}
+.menu-btn .word{display:inline}
 
 /* ---------- hero ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 var(--radius-card) var(--radius-card);
@@ -844,13 +845,13 @@ html[data-mode="dark"] .roomv{--room-in:#ffdcae;--room-mid:rgba(201,132,71,.62);
 .close-btn svg{font-size:.875rem}
 .navm__nav{flex:1;display:flex;flex-direction:column;justify-content:center}
 .navm__nav ul{display:flex;flex-direction:column;gap:.25rem}
-.navm__item{display:flex;align-items:baseline;gap:1rem;width:100%;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;transform:translateY(1rem);opacity:0;transition:all .5s ease-out;transition-delay:var(--d,0ms)}
+.navm__item{display:flex;align-items:baseline;gap:.85rem;width:100%;padding-block:.38rem;text-align:left;font-size:1.65rem;font-weight:600;line-height:1.15;letter-spacing:-.02em;transform:translateY(1rem);opacity:0;transition:all .5s ease-out;transition-delay:var(--d,0ms)}
 .navm.open .navm__item{transform:none;opacity:1}
-.navm__item small{font-size:1rem;font-weight:400;color:rgba(255,255,255,.3);transition:color .3s}
-.navm__item span{color:rgba(255,255,255,.7);transition:color .3s}
+.navm__item small{font-size:.875rem;font-weight:400;color:rgba(255,255,255,.35);transition:color .3s}
+.navm__item span{color:rgba(255,255,255,.78);transition:color .3s}
 .navm__item:hover small{color:var(--accent-from)}
 .navm__item:hover span{color:#fff}
-@media (min-width:640px){.navm__item{font-size:3.75rem}}
+@media (min-width:640px){.navm__item{font-size:3rem;padding-block:.45rem;gap:1rem}.navm__item small{font-size:1rem}}
 .navm__bot{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid rgba(255,255,255,.1);padding-block:1.5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.45)}
 @media (min-width:640px){.navm__bot{flex-direction:row;justify-content:space-between;align-items:center}}
 .navm__bot button{text-align:left;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.7)}
