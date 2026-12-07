@@ -6,7 +6,7 @@ export const PORTFOLIO = {
   email: "rajmidhun727@gmail.com",
   phone: "7356206821",
   phoneFormatted: "+91 73562 06821",
-  resumeUrl: "https://drive.google.com/file/d/1ae964rY3L5G9IgF0cuGGhg7OF8e301X6/view?usp=drivesdk",
+  resumeUrl: "https://drive.google.com/file/d/1OI8A2Uqjmvl9U4kyJozQMVtGTLEaum_5/view?usp=drivesdk",
   latestProjectUrl: "https://cctvsurveillance-gamma.vercel.app",
   about: "I am an Information Technology graduate interested in building modern web applications, full-stack solutions and AI-powered applications.",
 
